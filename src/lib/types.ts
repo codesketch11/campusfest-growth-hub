@@ -34,10 +34,22 @@ export interface Settings {
   nextEdition: { base: number; stretch: number; venueCapacity: number };
 }
 
+export interface SourceTotals {
+  attendees: number;
+  registeredAttendees: number;
+  unattributedAttendees: number;
+  verifiedAdmissionEvents: number;
+  spend: number;
+  registeredPeople: number;
+  registrationRecords: number;
+  snapshot: string;
+}
+
 export interface AppData {
   campaigns: Campaign[];
   tasks: Task[];
   settings: Settings;
+  sourceTotals?: SourceTotals;
 }
 
 export const CHANNELS: Channel[] = ["Ambassadors", "Paid Social", "Creators", "Partnerships", "Referrals", "Organic", "Community", "Other"];
