@@ -1,5 +1,5 @@
 
-import { generateResponse } from "@lovable.dev/ai-gateway";
+import { GoogleGenAI } from "@google/genai";
 
 const SYSTEM = `You are the AI Growth Analyst inside CampusFest Growth OS, an attendee-growth command center for a college festival in Delhi NCR.
 
@@ -64,36 +64,36 @@ export async function askModel(
   messages: { role: "user" | "assistant"; content: string }[],
   context: string
 ) {
-  const res = await generateResponse({
-    model: "openai/gpt-6.1-sol",
-    instructions:
-      SYSTEM +
-      "\n\nToday: " +
-      new Date().toISOString().slice(0, 10) +
-      "\nCurrent app context (JSON):\n" +
-      context,
-    input: messages.map((m) => ({
-      role: m.role,
-      content: m.content,
+  const apiKey = process.env["GEMINI_API_KEY"];
+
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured");
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
+
+  const response = await ai.models.generateContent({
+    model: "gemini-3.8-flash",
+    contents: messages.map((m) => ({
+      role: m.role === "assistant" ? "model" : "user",
+      parts: [{ text: m.content }],
     })),
+    config: {
+      systemInstruction:
+        SYSTEM +
+        "\n\nToday: " +
+        new Date().toISOString().slice(0, 10) +
+        "\nCurrent app context (JSON):\n" +
+        context,
+    },
   });
 
-  const out =
-    (res as unknown as {
-      output?: {
-        type: string;
-        content?: { type: string; text?: string }[];
-      }[];
-    }).output ?? [];
+  const text = response.text;
 
-  const text = out
-    .filter((o) => o.type === "message")
-    .flatMap((o) => o.content ?? [])
-    .filter((c) => c.type === "output_text")
-    .map((c) => c.text ?? "")
-    .join("");
-
-  if (!text) throw new Error("empty response");
+  if (!text) {
+    throw new Error("Gemini returned an empty response");
+  }
 
   return text;
 }
+

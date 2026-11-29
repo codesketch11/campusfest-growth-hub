@@ -10,7 +10,7 @@ const Input = z.object({
 export const askAnalyst = createServerFn({ method: "POST" })
   .inputValidator((d) => Input.parse(d))
   .handler(async ({ data }): Promise<{ text: string | null; source: "ai" | "unavailable" }> => {
-    if (!process.env["LOVABLE_API_KEY"]) return { text: null, source: "unavailable" };
+    if (!process.env["GEMINI_API_KEY"]) return { text: null, source: "unavailable" };
     try {
       return { text: await askModel(data.messages, data.context), source: "ai" };
     } catch (e) {
