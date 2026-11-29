@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- App data (campaigns, tasks, settings) lives in `src/lib/store.tsx` backed by localStorage; why: user allowed localStorage fallback and it keeps the demo self-contained.
+- All derived numbers come from `computeMetrics` in `src/lib/metrics.ts`; why: dashboard, fallback analyst and AI context must agree.
+- Analyst uses `openai/gpt-6.1-sol` via `generateResponse` server-side, with `fallbackAnswer` when unavailable; why: chatbot must work without an API key.
+- AI task creation goes through a ```task-proposal block that the user must confirm; why: tasks only created after explicit confirmation.
+- Historical data must always be labeled synthetic/attribution-based; forecasts and assumptions labeled separately.
