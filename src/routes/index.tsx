@@ -49,7 +49,7 @@ function Dashboard() {
   const funnel = [
     { name: "Identified", value: m.totals.identified, fill: "var(--chart-2)" },
     { name: "Registered", value: m.totals.registrations, fill: "var(--chart-1)" },
-    { name: "Attended", value: m.totals.attendees, fill: "var(--chart-3)" },
+    { name: "Registered attendees", value: m.totals.registeredAttendees, fill: "var(--chart-3)" },
   ];
   const cpaData = [...hist].sort((a, b) => a.cpa - b.cpa).map((c) => ({ name: c.name, cpa: Math.round(c.cpa), under: m.underperformers.some((u) => u.id === c.id) }));
   const ne = m.nextEdition;
@@ -80,7 +80,7 @@ function Dashboard() {
           <CardHeader>
             <CardTitle className="font-display">Funnel conversion</CardTitle>
             <CardDescription>
-              Identified → registered {pct(m.funnel.identifiedToRegistered)} · registered → attended {pct(m.funnel.registeredToAttended)}
+              Identified → registered {pct(m.funnel.identifiedToRegistered)} · registered → attended {pct(m.funnel.registeredToAttended)} · 125 additional unregistered attendees
             </CardDescription>
           </CardHeader>
           <CardContent className="h-64">
